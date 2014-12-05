@@ -6,7 +6,7 @@ We have 2 types of kernels:
 
 ### 1. _strent_kernel_
 
-Here strent-related quantities are calculted. We're using 2D arrays and kernels to work with strents.
+Here strent-related quantities are calculted. We're using 2D (strents x chains) arrays and kernels to do so.
 
 a. Apply strent creation or destruction calculated previous and shift other strent respectively
 
@@ -24,6 +24,9 @@ a. Apply strent creation or destruction calculated previous and shift other stre
         	tcd = tex2D(t_a_tCD, make_offset(i, oft), j);
 	} else
 		tcd = 0;
+    
+    surf2Dwrite(QN, s_b_QN, 16 * i, j);
+    surf2Dwrite(tcd, s_b_tCD, 4 * i, j);
 
 b. Calculate probabilities for one Kuhn step to jump _to_ or _from_ next strent
 
@@ -38,6 +41,8 @@ b. Calculate probabilities for one Kuhn step to jump _to_ or _from_ next strent
     float friction = __fdividef(2.0f, f1 + f2);
     wsh.x = friction * __powf(prefact1 * prefact2, 0.75f)* __expf(Q * sig1 - Q2 * sig2); //P
 
-c. Write 
+c. Write sum of Wsh+ (SD jump to next strent), Wsh- (SD jump from next strent), Wcdd (CD destruction of entanglement) for given strent in surface
+
+    surf2Dwrite(wsh.x + wsh.y + dCD_flag * (tcd + d_CD_create_prefact * (QN.w - 1.0f)), s_sum_W, 4 * i, j);
 
 ### 2. _chain_kernel_
