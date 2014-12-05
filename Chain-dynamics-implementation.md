@@ -1,6 +1,6 @@
 Strent (**str**ain+**ent**anglement) and chain dynamics are calculated using CUDA GPU kernels.
 
-![](https://dl.dropboxusercontent.com/u/7520862/5CReMN.png =250x)
+![](https://dl.dropboxusercontent.com/u/7520862/5CReMN.png)
 
 We have 2 types of kernels:
 
