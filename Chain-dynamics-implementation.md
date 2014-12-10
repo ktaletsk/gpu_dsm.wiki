@@ -86,7 +86,11 @@ f1. Choose one of the following processes via comparing with the same random num
 f2. If we reached j=tz-2 in e. we skip f1 and compare the following probabilities:
 
  -CD creation z (last strent)
+
  -SD creation 1 (first strent)
+
  -SD creation z (last strent)
+
  -SD destruction 1 (first strent)
+
  -SD destruction z (last strent)
