@@ -8,7 +8,7 @@ We have 2 types of kernels:
 
 Here strent-related quantities are calculted. We're using 2D (strents x chains) arrays and kernels to do so.
 
-a. Apply strent creation or destruction calculated previous and shift other strent respectively
+a. Apply strent creation or destruction calculated before and shift other strent respectively
 
     float4 QN;
     if (fetch_new_strent(i, oft))
