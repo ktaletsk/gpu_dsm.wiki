@@ -41,8 +41,52 @@ b. Calculate probabilities for one Kuhn step to jump _to_ or _from_ next strent
     float friction = __fdividef(2.0f, f1 + f2);
     wsh.x = friction * __powf(prefact1 * prefact2, 0.75f)* __expf(Q * sig1 - Q2 * sig2); //P
 
-c. Write sum of Wsh+ (SD jump to next strent), Wsh- (SD jump from next strent), Wcdd (CD destruction of entanglement) for given strent in surface
+c. Write sum of Wsh+ (SD jump to next strent), Wsh- (SD jump from next strent), Wcdd (CD destruction of entanglement) and Wcdc(CD creation of entanglement) for current strent
 
     surf2Dwrite(wsh.x + wsh.y + dCD_flag * (tcd + d_CD_create_prefact * (QN.w - 1.0f)), s_sum_W, 4 * i, j);
 
 ### 2. _chain_kernel_
+
+a. Sum up Wsh+/- and Wcdd/Wcdc probabilities for every strent (except of the last) previously calculated in _strent_kernel_
+
+b. Calculate Wcdc (CD creation of entaglement) for the last strent
+
+    float W_CD_c_z = dCD_flag * d_CD_create_prefact * (QNtail.w - 1.0f);
+
+c. Calculate Wsdc/Wsdd (SD creation/destruction probabilities) for first and last strents
+
+d. Sum up probabilities of all possible processes in the chain
+
+    float sumW = sum_wshpm + W_SD_c_1 + W_SD_c_z + W_SD_d_1 + W_SD_d_z + W_CD_c_z;
+
+e. Compare with random number assigned for current chain and pick a strent where something will happen
+
+    float pr = (sumW) * tex2D(t_uniformrand, rand_used[i], i);
+    rand_used[i]++;
+    int j = 0;
+    float tpr = 0.0f;
+    if (tz != 1)
+        surf2Dread(&tpr, s_sum_W, 4 * j, i);
+    while ((pr >= tpr) && (j < tz - 2)) {
+        pr -= tpr;
+        j++;
+        surf2Dread(&tpr, s_sum_W, 4 * j, i);
+    }
+
+f1. Choose one of the following processes via comparing with the same random number successively
+
+ -CD destruction
+
+ -SD shift -
+
+ -SD shift +
+
+ -CD creation
+
+f2. If we reached j=tz-2 in e. we skip f1 and compare the following probabilities:
+
+ -CD creation z (last strent)
+ -SD creation 1 (first strent)
+ -SD creation z (last strent)
+ -SD destruction 1 (first strent)
+ -SD destruction z (last strent)
