@@ -11,12 +11,23 @@ Each level contains 3 arrays of size p (notaion from paper):
 Each level contains an accumulator A<sub>i</sub> and counter M<sub>i</sub> 
 
 Therefore, for _every chain_ we have:
-- arrays of size p*s: D<sub>ij</sub>, C<sub>ij</sub>, N<sub>ij</sub>
+- arrays of size p&times;s: D<sub>ij</sub>, C<sub>ij</sub>, N<sub>ij</sub>
 - arrays of size s: A<sub>i</sub>, M<sub>i</sub>
 
 c_correlator object is a member of structure ensemble_call_block, storing information about big block of chains (up to 20000 of them). Therefore, all correlator objects will have additional dimension of chain index (1...nc). Finally, our arrays are:
-- arrays of size p*s*nc: D<sub>ijn</sub> (`cudaArray* d_shift`), C<sub>ijn</sub> (`cudaArray* d_correlation`), N<sub>ijn</sub> (`cudaArray* d_ncorrelation`)
-- arrays of size s*nc: A<sub>in</sub> (`float4 accumulator`), M<sub>in</sub> (`int* counter`)
+- arrays of size p&times;s&times;nc: D<sub>ijn</sub> (`cudaArray* d_shift`), C<sub>ijn</sub> (`cudaArray* d_correlation`), N<sub>ijn</sub> (`cudaArray* d_ncorrelation`)
+- arrays of size s&times;nc: A<sub>in</sub> (`float4* accumulator`) , M<sub>in</sub> (`int* counter`)
 
+We initialize the the following way:
+
+    unsigned int isize = correlator_size*nc;
+    unsigned int widthsize = correlator_size*numcorrelators;
+    unsigned int f4bytes = isize * sizeof(float4);
+
+    cudaMallocArray(&d_shift, &channelDesc4, widthsize, nc, cudaArraySurfaceLoadStore);
+    cudaMallocArray(&d_correlation, &channelDesc4, widthsize, nc, cudaArraySurfaceLoadStore);
+    cudaMallocArray(&d_ncorrelation, &channelDesc4, widthsize, nc, cudaArraySurfaceLoadStore);
+    cudaMalloc((float4**)&accumulator, f4bytes);
+    cudaMalloc((int4**)&counter, f4bytes);
 
 _... documentation writing is in progress_
