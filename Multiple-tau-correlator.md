@@ -8,6 +8,7 @@ Each level contains 3 arrays of size p (notaion from paper):
 - D<sub>ij</sub> to store the data
 - C<sub>ij</sub> to store the correlation results
 - N<sub>ij</sub> is a counter used to calculate averages
+
 Each level contains an accumulator A<sub>i</sub> and counter M<sub>i</sub> 
 
 Therefore, for _every chain_ we have:
