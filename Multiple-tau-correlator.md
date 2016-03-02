@@ -19,7 +19,7 @@ c_correlator object is a member of structure ensemble_call_block, storing inform
 - arrays of size p&times;s&times;nc: D<sub>ijn</sub> (`cudaArray* d_shift`), C<sub>ijn</sub> (`cudaArray* d_correlation`), N<sub>ijn</sub> (`cudaArray* d_ncorrelation`)
 - arrays of size s&times;nc: A<sub>in</sub> (`float4* accumulator`) , M<sub>in</sub> (`int* counter`)
 
-Due to the limitations of 3D cudaArray's we need to flatten them in i+j: D<sub>xn</sub>=D<sub>(i*p+j)n</sub>
+Due to the [limitations of 3D cudaArray's](https://www.cs.cmu.edu/afs/cs/academic/class/15668-s11/www/cuda-doc/html/group__CUDART__MEMORY_g4a8473bad5109b6cf1794b4154cc3e0d.html#g4a8473bad5109b6cf1794b4154cc3e0d) we need to flatten them in i+j: D<sub>xn</sub>=D<sub>(i*p+j)n</sub>
 
 We initialize them in the following way:
 
