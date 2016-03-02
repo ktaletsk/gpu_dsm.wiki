@@ -18,7 +18,9 @@ c_correlator object is a member of structure ensemble_call_block, storing inform
 - arrays of size p&times;s&times;nc: D<sub>ijn</sub> (`cudaArray* d_shift`), C<sub>ijn</sub> (`cudaArray* d_correlation`), N<sub>ijn</sub> (`cudaArray* d_ncorrelation`)
 - arrays of size s&times;nc: A<sub>in</sub> (`float4* accumulator`) , M<sub>in</sub> (`int* counter`)
 
-We initialize the the following way:
+Due to the limitations of 3D cudaArray's we need to flatten them in i+j: D<sub>xn</sub>=D<sub>(i*p+j)n</sub>
+
+We initialize them in the following way:
 
     unsigned int isize = correlator_size*nc;
     unsigned int widthsize = correlator_size*numcorrelators;
@@ -29,5 +31,6 @@ We initialize the the following way:
     cudaMallocArray(&d_ncorrelation, &channelDesc4, widthsize, nc, cudaArraySurfaceLoadStore);
     cudaMalloc((float4**)&accumulator, f4bytes);
     cudaMalloc((int4**)&counter, f4bytes);
+
 
 _... documentation writing is in progress_
