@@ -1,6 +1,6 @@
 Implementation of multiple-tau correlator described in paper "Efficient on the fly calculation of time correlation functions in computer simulations" (http://dx.doi.org/10.1063/1.3491098) in CUDA.
 
-We start with defining class c_correlator, containing all necessary variables for storing and calculating multiple tau correlator. All variables are device (GPU) variables, though they need to be initialized in host (CPU) code (see class constructor)
+We start with defining class **c_correlator**, containing all necessary variables for storing and calculating multiple tau correlator. All device (GPU) variables are grouped in structure , though they need to be initialized in host (CPU) code (see class constructor)
 
 Multiple-tau correlator consist of s+1 levels of size p with timestep increasing m times between levels. Parameters m and p are defined staticly as `correlator_size` and `correlator_res`. 
 
